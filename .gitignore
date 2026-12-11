@@ -1,0 +1,18 @@
+# Артефакты прогонов — в репозиторий не нужны
+build/
+reports/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Личные конфиги с паролями (примеры конфигов оставляем)
+config/local-*.json
+config/my-*.json
+config/*.local.json
+eltex-config.txt
+
+# Временные файлы
+*.tmp
+*.log
+.env

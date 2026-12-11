@@ -1,0 +1,521 @@
+{
+  "variant": 3,
+  "global": {
+    "domain": "au-team.irpo",
+    "timezone": "Europe/Moscow",
+    "password_sshuser": "P@ssw0rd",
+    "password_netadmin": "P@ssw0rd",
+    "uid_sshuser": 2026,
+    "ssh_port": 2026,
+    "ssh_banner": "Authorized access only",
+    "ssh_maxauthtries": 2,
+    "dns_forwarders": [
+      "77.88.8.7",
+      "77.88.8.3"
+    ],
+    "net_backend": "etcnet",
+    "firewall": "nftables",
+    "repo_mirror": "auto"
+  },
+  "os": {
+    "isp": "alt-jeos",
+    "hq-rtr": "alt-jeos",
+    "br-rtr": "alt-jeos",
+    "hq-srv": "alt-server",
+    "br-srv": "alt-server",
+    "hq-cli": "alt-workstation"
+  },
+  "platform": {
+    "mode": "auto",
+    "isp_uplink_iface": "eth0",
+    "access": {},
+    "proxmox": {
+      "enabled": false,
+      "api": "https://127.0.0.1:8006/api2/json",
+      "user": "root@pam",
+      "auth": {
+        "kind": "password",
+        "password": "",
+        "token_id": "",
+        "token_secret": ""
+      },
+      "verify_ssl": false,
+      "cluster": {
+        "name": "exam-cluster",
+        "create": true,
+        "join": true,
+        "link0": "10.10.10.0/24",
+        "nodes": [
+          {
+            "name": "pve1",
+            "host": "10.10.10.1"
+          },
+          {
+            "name": "pve2",
+            "host": "10.10.10.2"
+          },
+          {
+            "name": "pve3",
+            "host": "10.10.10.3"
+          }
+        ]
+      },
+      "storage": "local",
+      "iso_storage": "local",
+      "bridge": "vmbr0",
+      "vlan_aware": true,
+      "vm": {
+        "cores": 2,
+        "memory": 2048,
+        "disk_gb": 32,
+        "cpu": "host",
+        "scsihw": "virtio-scsi-pci",
+        "onboot": true,
+        "agent": true,
+        "balloon": false,
+        "start_after_create": true
+      },
+      "vms": {},
+      "iso": {}
+    },
+    "eltex": {
+      "user": "admin",
+      "password": "",
+      "enable_password": "",
+      "transport": "ssh",
+      "port": 22,
+      "save_to_file": true,
+      "config_file": "eltex-config.txt"
+    }
+  },
+  "net": {
+    "link_hq_isp": {
+      "vlan": 0,
+      "cidr": "172.16.1.0/28",
+      "gw": "172.16.1.1",
+      "ips": {
+        "hq-rtr": "172.16.1.2",
+        "isp": "172.16.1.1"
+      },
+      "iface": {
+        "hq-rtr": "eth0",
+        "isp": "eth1"
+      },
+      "private": false
+    },
+    "link_br_isp": {
+      "vlan": 0,
+      "cidr": "172.16.2.0/28",
+      "gw": "172.16.2.1",
+      "ips": {
+        "br-rtr": "172.16.2.2",
+        "isp": "172.16.2.1"
+      },
+      "iface": {
+        "br-rtr": "eth0",
+        "isp": "eth2"
+      },
+      "private": false
+    },
+    "hq_srv": {
+      "vlan": 100,
+      "cidr": "192.168.100.0/27",
+      "gw": "192.168.100.1",
+      "ips": {
+        "hq-rtr": "192.168.100.1",
+        "hq-srv": "192.168.100.10"
+      },
+      "iface": {
+        "hq-rtr": "eth1",
+        "hq-srv": "eth0"
+      }
+    },
+    "hq_cli": {
+      "vlan": 200,
+      "cidr": "192.168.200.0/27",
+      "gw": "192.168.200.1",
+      "ips": {
+        "hq-rtr": "192.168.200.1",
+        "hq-cli": "192.168.200.10"
+      },
+      "iface": {
+        "hq-rtr": "eth1",
+        "hq-cli": "eth0"
+      }
+    },
+    "hq_mgmt": {
+      "vlan": 999,
+      "cidr": "192.168.99.0/29",
+      "gw": "192.168.99.1",
+      "ips": {
+        "hq-rtr": "192.168.99.1",
+        "br-rtr": "192.168.99.2",
+        "hq-srv": "192.168.99.3",
+        "br-srv": "192.168.99.4",
+        "hq-cli": "192.168.99.5",
+        "isp": "192.168.99.6"
+      },
+      "iface": {
+        "hq-rtr": "eth1",
+        "br-rtr": "eth1",
+        "hq-srv": "eth1",
+        "br-srv": "eth1",
+        "hq-cli": "eth1",
+        "isp": "eth3"
+      }
+    },
+    "br_srv": {
+      "vlan": 0,
+      "cidr": "192.168.16.0/28",
+      "gw": "192.168.16.1",
+      "ips": {
+        "br-rtr": "192.168.16.1",
+        "br-srv": "192.168.16.10"
+      },
+      "iface": {
+        "br-rtr": "eth1",
+        "br-srv": "eth0"
+      }
+    },
+    "tunnel": {
+      "vlan": 0,
+      "cidr": "10.255.255.0/30",
+      "gw": "10.255.255.1",
+      "ips": {
+        "hq-rtr": "10.255.255.1",
+        "br-rtr": "10.255.255.2"
+      },
+      "iface": {
+        "hq-rtr": "tun0",
+        "br-rtr": "tun0"
+      }
+    }
+  },
+  "tunnel": {
+    "type": "gre",
+    "name": "tun0",
+    "mtu": 1476,
+    "ttl": 64,
+    "key": 0,
+    "local_hint": "hq-rtr",
+    "remote_hint": "br-rtr"
+  },
+  "ospf": {
+    "enabled": true,
+    "impl": "frr",
+    "process": 1,
+    "router_id": {
+      "hq-rtr": "10.255.255.1",
+      "br-rtr": "10.255.255.2"
+    },
+    "area": "0.0.0.0",
+    "version": 2,
+    "md5_key_id": 1,
+    "md5_key": "OspfSecret2026",
+    "hello": 10,
+    "dead": 40,
+    "passive_default": true,
+    "interfaces": [
+      "tun0"
+    ],
+    "redistribute": [],
+    "reference_bandwidth": 1000,
+    "log_adjacency": true
+  },
+  "dhcp": {
+    "enabled": true,
+    "server": "hq-rtr",
+    "backend": "dnsmasq",
+    "interface": "eth1.200",
+    "net": "hq_cli",
+    "range_start": "192.168.200.20",
+    "range_end": "192.168.200.40",
+    "lease_hours": 12,
+    "dns": [
+      "192.168.100.10"
+    ],
+    "domain": "au-team.irpo",
+    "exclude_router": true,
+    "options_extra": []
+  },
+  "dns": {
+    "enabled": true,
+    "server": "hq-srv",
+    "backend": "bind",
+    "zone": "au-team.irpo",
+    "allow_query": [
+      "192.168.0.0/16",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "127.0.0.0/8"
+    ],
+    "forwarders": [
+      "77.88.8.7",
+      "77.88.8.3"
+    ],
+    "records": [
+      {
+        "name": "hq-rtr",
+        "type": "A,PTR",
+        "ip_ref": "net.hq_mgmt.ips['hq-rtr']"
+      },
+      {
+        "name": "br-rtr",
+        "type": "A",
+        "ip_ref": "net.hq_mgmt.ips['br-rtr']"
+      },
+      {
+        "name": "hq-srv",
+        "type": "A,PTR",
+        "ip_ref": "net.hq_srv.ips['hq-srv']"
+      },
+      {
+        "name": "hq-cli",
+        "type": "A,PTR",
+        "ip_ref": "net.hq_cli.ips['hq-cli']"
+      },
+      {
+        "name": "br-srv",
+        "type": "A",
+        "ip_ref": "net.br_srv.ips['br-srv']"
+      },
+      {
+        "name": "docker",
+        "type": "A",
+        "ip_ref": "net.link_hq_isp.ips['isp']"
+      },
+      {
+        "name": "web",
+        "type": "A",
+        "ip_ref": "net.link_br_isp.ips['isp']"
+      }
+    ],
+    "reverse_zones": true
+  },
+  "raid": {
+    "enabled": true,
+    "server": "hq-srv",
+    "device": "md0",
+    "level": 0,
+    "disks": [
+      "/dev/sdb",
+      "/dev/sdc"
+    ],
+    "partitions": [
+      "/dev/sdb1",
+      "/dev/sdc1"
+    ],
+    "size_gb": 1,
+    "fs": "ext4",
+    "mountpoint": "/raid",
+    "madadm_conf": true,
+    "fstab": true
+  },
+  "nfs": {
+    "enabled": true,
+    "server": "hq-srv",
+    "export": "/raid/nfs",
+    "client_net": "hq_cli",
+    "mode": "rw",
+    "options": "rw,sync,no_subtree_check",
+    "client": "hq-cli",
+    "mountpoint": "/mnt/nfs",
+    "automount": "fstab"
+  },
+  "ntp": {
+    "enabled": true,
+    "server": "isp",
+    "stratum": 5,
+    "upstream": [
+      "pool.ntp.org"
+    ],
+    "upstream_pool": true,
+    "clients": [
+      "hq-srv",
+      "hq-cli",
+      "br-rtr",
+      "br-srv"
+    ],
+    "port": 123
+  },
+  "portmap": [
+    {
+      "router": "hq-rtr",
+      "external_port": 2055,
+      "wan_iface": "eth0",
+      "target_host": "hq-srv",
+      "target_port": 2026,
+      "proto": "tcp",
+      "desc": "ssh HQ-SRV из внешних сетей"
+    },
+    {
+      "router": "br-rtr",
+      "external_port": 2055,
+      "wan_iface": "eth0",
+      "target_host": "br-srv",
+      "target_port": 2026,
+      "proto": "tcp",
+      "desc": "ssh BR-SRV из внешних сетей"
+    }
+  ],
+  "nat": {
+    "mode": "dynamic",
+    "masquerade_out": {
+      "hq-rtr": [
+        "eth0"
+      ],
+      "br-rtr": [
+        "eth0"
+      ]
+    },
+    "hairpin": false,
+    "isp_pat": true
+  },
+  "ssh": {
+    "enabled": true,
+    "hosts": [
+      "hq-srv",
+      "br-srv"
+    ],
+    "port": 2026,
+    "allow_users": [
+      "sshuser"
+    ],
+    "max_auth_tries": 2,
+    "banner": "Authorized access only",
+    "banner_file": "/etc/ssh-banner",
+    "permit_root_login": "no",
+    "password_auth": true,
+    "pubkey_auth": true,
+    "x11_forwarding": false,
+    "config_path": "auto"
+  },
+  "users": {
+    "sshuser": {
+      "on": [
+        "hq-srv",
+        "br-srv"
+      ],
+      "uid": 2026,
+      "password_ref": "global.password_sshuser",
+      "shell": "/bin/bash",
+      "home": "/home/sshuser",
+      "sudo_nopass": true
+    },
+    "net_admin": {
+      "on": [
+        "hq-rtr",
+        "br-rtr"
+      ],
+      "uid": 2027,
+      "password_ref": "global.password_netadmin",
+      "shell": "/bin/bash",
+      "home": "/home/net_admin",
+      "sudo_nopass": true,
+      "max_privileges": true
+    }
+  },
+  "vlan": {
+    "trunk_iface": {
+      "hq-rtr": "eth1",
+      "br-rtr": "eth1"
+    },
+    "vlans": [
+      100,
+      200,
+      999
+    ],
+    "native_vlan": null,
+    "router_on_a_stick": true,
+    "segment_names": {
+      "link_hq_isp": "ISP-HQ",
+      "link_br_isp": "ISP-BR",
+      "hq_srv": "SRV-Net",
+      "hq_cli": "CLI-Net",
+      "hq_mgmt": "MGMT",
+      "br_srv": "BR-Net",
+      "tunnel": "HQ-BR (туннель)"
+    },
+    "switch_ports": {
+      "Gi0/1": {
+        "mode": "trunk",
+        "native": null,
+        "desc": "в сторону HQ-RTR (HQ-Net), VLAN 100/200/999"
+      },
+      "Gi0/2": {
+        "mode": "access",
+        "native": 100,
+        "desc": "в сторону HQ-SRV (SRV-Net)"
+      },
+      "Gi0/3": {
+        "mode": "access",
+        "native": 200,
+        "desc": "в сторону HQ-CLI (CLI-Net)"
+      },
+      "Gi0/4": {
+        "mode": "access",
+        "native": 999,
+        "desc": "управление (MGMT)"
+      }
+    },
+    "switch_host": ""
+  },
+  "radius": {
+    "enabled": false,
+    "server": "br-srv",
+    "backend": "freeradius",
+    "auth_port": 1812,
+    "acct_port": 1813,
+    "clients": {
+      "hq-rtr": {
+        "secret": "RadiusSecret2026",
+        "net": "hq_mgmt"
+      },
+      "br-rtr": {
+        "secret": "RadiusSecret2026",
+        "net": "hq_mgmt"
+      }
+    },
+    "users": {
+      "read": {
+        "password": "read",
+        "privilege": 1,
+        "desc": "только чтение"
+      },
+      "sysadmin": {
+        "password": "sysadmin",
+        "privilege": 15,
+        "desc": "максимальные привилегии"
+      }
+    }
+  },
+  "cyberbackup": {
+    "enabled": false,
+    "server": "hq-srv",
+    "version": "18",
+    "installer_url": "",
+    "installer_path": "",
+    "agents": [
+      "hq-rtr",
+      "br-rtr",
+      "hq-cli",
+      "br-srv"
+    ],
+    "management_server": "",
+    "account": "admin",
+    "password": "",
+    "package": "cyberbackup"
+  },
+  "browser": {
+    "enabled": true,
+    "host": "hq-cli",
+    "package": "yandex-browser-stable",
+    "method": "auto",
+    "url": "",
+    "install_deps": true
+  },
+  "tasks": {
+    "skip": [],
+    "only": []
+  }
+}
